@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Academy - Online Learning Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Pastel Academy</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#courses" class="nav-link" data-page="courses">Courses</a></li>
+                <li><a href="#instructors" class="nav-link" data-page="instructors">Instructors</a></li>
+                <li><a href="#faq" class="nav-link" data-page="faq">FAQ</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active" role="region" aria-label="Home page">
+            <div class="hero">
+                <h2>✨ Welcome to Pastel Academy ✨</h2>
+                <p>Learn, grow, and master new skills with our expert instructors</p>
+                <button class="btn btn-primary" onclick="navigateTo('courses')">
+                    Explore Courses
+                </button>
+            </div>
+
+            <section class="features">
+                <h3>🌸 Pastel Academy Highlights🌸</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">�‍🏫</div>
+                        <h4>Expert Instructors</h4>
+                        <p>Learn from industry professionals with years of experience</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h4>Flexible Learning</h4>
+                        <p>Study at your own pace, anytime, anywhere</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h4>Certification</h4>
+                        <p>Earn recognized certificates upon completion</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h4>Community Support</h4>
+                        <p>Join a community of learners and get help</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Courses Page -->
+        <section id="courses" class="page" role="region" aria-label="Courses page">
+            <h2>📖 Our Courses 📖</h2>
+            
+            <!-- Search and Filter -->
+            <div class="search-filter-section">
+                <input 
+                    type="text" 
+                    id="courseSearch" 
+                    class="search-input" 
+                    placeholder="Search courses..."
+                    aria-label="Search courses"
+                >
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="programming">Programming</button>
+                    <button class="filter-btn" data-filter="design">Design</button>
+                    <button class="filter-btn" data-filter="business">Business</button>
+                </div>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="courses-grid" id="coursesGrid" role="list">
+                <!-- Course cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Course Details Page -->
+        <section id="course-details" class="page" role="region" aria-label="Course details page">
+            <button class="btn-back" onclick="navigateTo('courses')">← Back to Courses</button>
+            <div id="courseDetailsContent"></div>
+        </section>
+
+        <!-- Instructors Page -->
+        <section id="instructors" class="page" role="region" aria-label="Instructors page">
+            <h2>👩‍🏫 Our Instructors 👩‍🏫</h2>
+            <div class="instructors-grid" role="list">
+                <!-- Instructor cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- FAQ Page -->
+        <section id="faq" class="page" role="region" aria-label="Frequently asked questions">
+            <h2>❓ Frequently Asked Questions ❓</h2>
+            <div class="faq-container">
+                <!-- FAQ items will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page" role="region" aria-label="Contact page">
+            <h2>💌 Get in Touch 💌</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p><strong>Email:</strong> <a href="mailto:info@pastelacademy.com">info@pastelacademy.com</a></p>
+                    <p><strong>Phone:</strong> <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+                    <p><strong>Address:</strong> 123 Learning Lane, Education City, EC 12345</p>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Course Preview -->
+    <div id="courseModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal" onclick="closeModal()">
+                <span>&times;</span>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Pastel Academy. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
